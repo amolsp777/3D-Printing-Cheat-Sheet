@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-09 (layout check)
+- Checked all pages for alignment and overlaps.
+- B1: printer labels moved clear of the frame with neat leader lines; cutaway and skirt/brim/raft drawings resized so nothing is clipped.
+- B2: tools card text no longer splits mid-sentence.
+- B3: problem drawings centred; warping drawing now shows both corners lifting.
+- I1: grid-support drawing no longer clipped; XY-gap label no longer overlaps the supports.
+- E3: orientation drawings and labels no longer overlap the plate.
+
 ## 2026-12-09 (contents page)
 - Contents page: cards now line up in even rows; removed the printer-specific link.
 

@@ -137,9 +137,9 @@ Check the comments and photos: they show what worked.
 
 First tools
 
-Flush cutters, a scraper, tweezers, glue stick,
+Flush cutters, a scraper and tweezers.
 
-a deburring tool and a digital caliper.
+Glue stick, a deburring tool and a digital caliper.
 
 Safe starter settings
 
