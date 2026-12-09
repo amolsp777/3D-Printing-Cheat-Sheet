@@ -64,7 +64,3 @@ CHANGELOG.md
 ## 📝 Updating
 
 The pages are generated from an editable design canvas (source in [`canvas-source/`](canvas-source)). After changing the canvas, re-export the images, pages, HTML and Markdown together so everything stays in sync, and add a line to the [changelog](CHANGELOG.md).
-
-## Related
-
-- **Flashforge AD5X** printer-specific cheat sheet (private repo): [amolsp777/ad5x-print-cheat-sheet](https://github.com/amolsp777/ad5x-print-cheat-sheet)
