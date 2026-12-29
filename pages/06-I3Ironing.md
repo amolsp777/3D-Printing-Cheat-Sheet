@@ -1,6 +1,6 @@
 # I3 · Ironing
 
-[← Brims that come off](05-I2Brims.md) · [Contents](../README.md) · [Calibrate and tune →](07-E1Tuning.md)
+[← Brims that come off](05-I2Brims.md) · [Contents](../README.md) · [Pick the right nozzle →](10-I4Nozzle.md)
 
 ![Ironing](../images/06-I3Ironing.png)
 
@@ -86,4 +86,4 @@ Check it in 30 seconds
 
 ---
 
-[← Brims that come off](05-I2Brims.md) · [Contents](../README.md) · [Calibrate and tune →](07-E1Tuning.md)
+[← Brims that come off](05-I2Brims.md) · [Contents](../README.md) · [Pick the right nozzle →](10-I4Nozzle.md)

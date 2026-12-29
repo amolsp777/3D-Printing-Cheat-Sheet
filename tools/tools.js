@@ -537,6 +537,7 @@ for (const lv in LEVELS) {
   $("#home").append(el("h2", { className: lv, textContent: LEVELS[lv] }), el("div", { className: "cards" }, ...mine.map(t => el("a", { href: "#" + t.id, className: "card " + lv }, el("img", { src: `img/${t.id}.svg`, alt: "" }), el("strong", { textContent: t.name }), el("span", { textContent: t.does })))));
 }
 $("#home").prepend(el("h1", { textContent: "3D printing tools" }), el("p", { className: "lead", textContent: "Settings, calculators and fixes for any FDM printer. Choose your setup once and every tool follows it." }));
+$("#home .lead").after(el("a", { className: "to-guide", href: "../html/" }, el("strong", { textContent: "Read the cheat sheet" }), el("span", { textContent: "10 illustrated guides, from your first layer to strong parts" })));
 $("#jump").append(el("option", { value: "", textContent: "All tools" }), ...Object.keys(LEVELS).map(lv => { const g = el("optgroup", { label: LEVELS[lv] }); g.append(...TOOLS.filter(t => t.lv === lv).map(t => el("option", { value: t.id, textContent: t.name }))); return g; }));
 $("#jump").addEventListener("input", e => { location.hash = e.target.value; });
 /* One level open at a time */

@@ -24,7 +24,7 @@
    "y": 0,
    "w": 816,
    "h": 1344,
-   "title": "B1 \u00b7 How 3D printing works",
+   "title": "B1 · How 3D printing works",
    "is_interactive": true
   },
   "B2FirstPrint.dc.html": {
@@ -32,7 +32,7 @@
    "y": 0,
    "w": 816,
    "h": 1344,
-   "title": "B2 \u00b7 Your first print",
+   "title": "B2 · Your first print",
    "is_interactive": true
   },
   "B3Fixes.dc.html": {
@@ -40,7 +40,7 @@
    "y": 0,
    "w": 816,
    "h": 1344,
-   "title": "B3 \u00b7 Fix common problems",
+   "title": "B3 · Fix common problems",
    "is_interactive": true
   },
   "I1Supports.dc.html": {
@@ -48,7 +48,7 @@
    "y": 1744,
    "w": 816,
    "h": 1344,
-   "title": "I1 \u00b7 Supports that peel off",
+   "title": "I1 · Supports that peel off",
    "is_interactive": true
   },
   "I2Brims.dc.html": {
@@ -56,7 +56,7 @@
    "y": 1744,
    "w": 816,
    "h": 1344,
-   "title": "I2 \u00b7 Brims that come off",
+   "title": "I2 · Brims that come off",
    "is_interactive": true
   },
   "I3Ironing.dc.html": {
@@ -64,7 +64,7 @@
    "y": 1744,
    "w": 816,
    "h": 1344,
-   "title": "I3 \u00b7 Ironing",
+   "title": "I3 · Ironing",
    "is_interactive": true
   },
   "E1Tuning.dc.html": {
@@ -72,7 +72,7 @@
    "y": 3488,
    "w": 816,
    "h": 1344,
-   "title": "E1 \u00b7 Calibrate and tune",
+   "title": "E1 · Calibrate and tune",
    "is_interactive": true
   },
   "E2MultiColor.dc.html": {
@@ -80,7 +80,7 @@
    "y": 3488,
    "w": 816,
    "h": 1344,
-   "title": "E2 \u00b7 Multi-colour, less purge",
+   "title": "E2 · Multi-colour, less purge",
    "is_interactive": true
   },
   "E3Strength.dc.html": {
@@ -88,7 +88,15 @@
    "y": 3488,
    "w": 816,
    "h": 1344,
-   "title": "E3 \u00b7 Strong parts & tricks",
+   "title": "E3 · Strong parts & tricks",
+   "is_interactive": true
+  },
+  "I4Nozzle.dc.html": {
+   "x": 3584,
+   "y": 1744,
+   "w": 816,
+   "h": 1344,
+   "title": "I4 · Pick the right nozzle",
    "is_interactive": true
   }
  },
@@ -100,6 +108,7 @@
   "I1Supports.dc.html",
   "I2Brims.dc.html",
   "I3Ironing.dc.html",
+  "I4Nozzle.dc.html",
   "E1Tuning.dc.html",
   "E2MultiColor.dc.html",
   "E3Strength.dc.html"

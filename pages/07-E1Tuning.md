@@ -1,6 +1,6 @@
 # E1 · Calibrate and tune
 
-[← Ironing](06-I3Ironing.md) · [Contents](../README.md) · [Multi-colour, less purge →](08-E2MultiColor.md)
+[← Pick the right nozzle](10-I4Nozzle.md) · [Contents](../README.md) · [Multi-colour, less purge →](08-E2MultiColor.md)
 
 ![Calibrate and tune](../images/07-E1Tuning.png)
 
@@ -91,4 +91,4 @@ Copy someone else's numbers without testing.
 
 ---
 
-[← Ironing](06-I3Ironing.md) · [Contents](../README.md) · [Multi-colour, less purge →](08-E2MultiColor.md)
+[← Pick the right nozzle](10-I4Nozzle.md) · [Contents](../README.md) · [Multi-colour, less purge →](08-E2MultiColor.md)
