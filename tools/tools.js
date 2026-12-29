@@ -11,6 +11,16 @@ const store = {
   set(k, v) { try { localStorage.setItem("cs3d-" + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
 
+/* Visitor statistics. Counts each name once per page view. Does nothing if GoatCounter is blocked or not on the page. */
+const counted = new Set();
+function tally(path, title) {
+  const s = document.querySelector("script[data-goatcounter]");
+  if (!s || counted.has(path)) return;
+  counted.add(path);
+  const send = () => window.goatcounter?.count?.({ path, title, event: true });
+  window.goatcounter?.count ? send() : s.addEventListener("load", send, { once: true });
+}
+
 /* ---------- The list of tools ---------- */
 const LEVELS = { b: "Beginner", i: "Intermediate", e: "Expert" };
 const TOOLS = [
@@ -538,9 +548,10 @@ function route() {
   $$(".tool").forEach(s => { s.hidden = s.id !== t?.id; });
   $("#home").hidden = !!t; $("#head").hidden = !t; $("#jump").value = t?.id || "";
   $$("#nav a").forEach(a => a.getAttribute("href") === "#" + t?.id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  document.title = t ? `${t.name} | 3D printing tools` : "3D printing tools";
+  document.title = t ? `${t.name} | 3D printing tools` : "3D printing tools: settings, calculators and fixes";
   open(t?.lv || "b");
   if (t) {
+    tally("3dtools-" + t.id, `3D tool: ${t.name}`);
     $("#head").className = t.lv; $("#head-img").src = `img/${t.id}.svg`; $("#head-name").textContent = t.name; $("#head-does").textContent = t.does; $("#head-level").textContent = LEVELS[t.lv];
     $("#head-page").hidden = !t.page; $("#head-page").href = "../html/#" + t.page; $("#head-page").textContent = `Open page ${{ B2FirstPrint: "B2", B3Fixes: "B3", I1Supports: "I1", I2Brims: "I2", I3Ironing: "I3", E1Tuning: "E1", E2MultiColor: "E2", E3Strength: "E3" }[t.page] || ""} of the cheat sheet`;
     if (tab && t.id !== "filament") $(`#${t.id} .sidetabs`)?.show(tab);

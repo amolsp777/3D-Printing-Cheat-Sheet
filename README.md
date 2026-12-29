@@ -79,7 +79,10 @@ CHANGELOG.md
 
 The pages are generated from an editable design canvas (source in [`canvas-source/`](canvas-source)). After changing the canvas, re-export the images, pages, HTML and Markdown together so everything stays in sync, and add a line to the [changelog](CHANGELOG.md).
 
-Two things aren't part of the canvas, so keep them when you re-export:
+Some things aren't part of the canvas, so keep them when you re-export:
 
 - The yellow tool buttons (`class="tool-link"`) at the top of the pages in `html/index.html`.
 - The print values in `tools/tools.js`. If you change a value on a page, change it there too.
+- The search description and link preview tags near the top of `html/index.html`, and the GoatCounter script at the end.
+
+Visits are counted without cookies at https://apshell.goatcounter.com. To leave out your own, open https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#toggle-goatcounter once in each browser you use.
