@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 (nozzle page)
-- New page I4, Pick the right nozzle: sizes from 0.2 to 1.0 mm drawn to scale, layer heights and line widths, detail, strength and speed, and which nozzle each filament needs. Its sources are linked at the bottom of the page.
+- New page I4, Pick the right nozzle: sizes from 0.2 to 1.0 mm drawn to scale, layer heights and line widths, detail, strength and speed, and which nozzle each filament needs.
 - Contents page: added I4 and made the other drawings a little shorter to fit it. Re-exported its image.
 - Filament settings tool: added a link to the new page.
 

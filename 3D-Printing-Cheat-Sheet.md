@@ -503,10 +503,10 @@ Layer height is 25–75% of the nozzle. Start at half.
 
 ## What you gain
 
-- **Finer detail (small nozzle):** best for text, gaps and sharp corners. Thinnest wall in one test: 0.23 mm with a 0.2 nozzle, 0.28 mm with 0.25, 0.42 mm with 0.4 [2].
-- **Smoother slopes:** use thinner layers. A smaller nozzle alone won't fix them [1].
-- **Stronger parts (big nozzle):** wide lines bond better. Force that broke a test bridge: 28 N at 0.4 mm, 39 N at 0.6, 51 N at 0.8 [3].
-- **Faster, to a point (big nozzle):** at 100 mm/s, a 0.4 mm nozzle needs about 9 mm³ of plastic a second, 0.6 needs 21 and 0.8 needs 37. A basic hotend melts about 12. Past the limit you get gaps [1].
+- **Finer detail (small nozzle):** best for text, gaps and sharp corners. Thinnest wall in one test: 0.23 mm with a 0.2 nozzle, 0.28 mm with 0.25, 0.42 mm with 0.4.
+- **Smoother slopes:** use thinner layers. A smaller nozzle alone won't fix them.
+- **Stronger parts (big nozzle):** wide lines bond better. Force that broke a test bridge: 28 N at 0.4 mm, 39 N at 0.6, 51 N at 0.8.
+- **Faster, to a point (big nozzle):** at 100 mm/s, a 0.4 mm nozzle needs about 9 mm³ of plastic a second, 0.6 needs 21 and 0.8 needs 37. A basic hotend melts about 12. Past the limit you get gaps.
 
 ## Match it to your filament
 
@@ -528,20 +528,12 @@ Layer height is 25–75% of the nozzle. Start at half.
 
 - Dry the filament first.
 - Slow down and use thinner layers.
-- 0.2 mm takes 65–90% longer [2].
+- 0.2 mm takes 65–90% longer.
 
 ## Worn or not sure?
 
 - Still uneven after cleaning and calibrating? Replace it.
 - Read the size stamped on the nozzle. Measuring the plastic misleads: it swells.
-
-## Sources
-
-1. [Flashforge: how nozzle size affects your prints](https://www.flashforge.com/blogs/news/how-3d-printer-nozzle-size-affects-your-prints)
-2. [LayerCraftLog: does a smaller nozzle mean better resolution?](https://layercraftlog.com/fdm-printing/does-a-smaller-nozzle-always-mean-better-resolution-in-3d-printing)
-3. [MakerBuildIt: 0.4 vs 0.6 vs 0.8](https://makerbuildit.com/blogs/3d-printing/0-4-vs-0-6-vs-0-8-nozzle-which-3d-printer-nozzle-size-is-best)
-
-Test results are from single printers, so yours will differ.
 
 ---
 
