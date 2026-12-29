@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 (interactive tools)
+- New `tools/` page with 12 tools: print checklist, filament picker, filament settings, fix finder, supports, brims, ironing, calibration, colour changes, fits and screws, cost and price, and a spool log.
+- Contents page: added a link to the tools, and re-exported its image.
+- Web version: topic pages link to the matching tool. The buttons don't print.
+
 ## 2026-12-09 (layout check)
 - Checked all pages for alignment and overlaps.
 - B1: printer labels moved clear of the frame with neat leader lines; cutaway and skirt/brim/raft drawings resized so nothing is clipped.

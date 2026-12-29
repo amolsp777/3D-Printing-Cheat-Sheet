@@ -4,6 +4,7 @@
 <p align="center">
   <a href="#-quick-find">Quick find</a> ·
   <a href="#-pages">Pages</a> ·
+  <a href="#-interactive-tools">Tools</a> ·
   <a href="#-download-and-print">Download and print</a> ·
   <a href="#-repo-layout">Repo layout</a>
 </p>
@@ -43,6 +44,18 @@ Tuning, multi-colour with less waste, strong parts.
 
 <table><tr><td align="center" width="33%"><a href="pages/07-E1Tuning.md"><img src="images/07-E1Tuning.png" width="250" alt="Calibrate and tune"></a><br><a href="pages/07-E1Tuning.md"><b>E1 · Calibrate and tune</b></a></td><td align="center" width="33%"><a href="pages/08-E2MultiColor.md"><img src="images/08-E2MultiColor.png" width="250" alt="Multi-colour, less purge"></a><br><a href="pages/08-E2MultiColor.md"><b>E2 · Multi-colour, less purge</b></a></td><td align="center" width="33%"><a href="pages/09-E3Strength.md"><img src="images/09-E3Strength.png" width="250" alt="Strong parts & tricks"></a><br><a href="pages/09-E3Strength.md"><b>E3 · Strong parts & tricks</b></a></td></tr></table>
 
+## 🧮 Interactive tools
+
+**[Open the tools](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/)**: twelve tools for any FDM printer. Choose your filament, slicer, extruder and nozzle once, and every tool follows.
+
+| Level | Tools |
+|---|---|
+| Beginner | [Before you print](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#check) · [Which filament?](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#pick) · [Filament settings](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#filament) · [Fix a problem](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#fix) |
+| Intermediate | [Easy-peel supports](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#supports) · [Easy-peel brims](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#brims) · [Ironing](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#ironing) |
+| Expert | [Calibrate](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#calibrate) · [Colour changes](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#colour) · [Fits and screws](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#fit) · [Cost and price](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#cost) · [My spools](https://amolsp777.github.io/3D-Printing-Cheat-Sheet/tools/#spools) |
+
+The tools need no account. Your spools and settings stay in your own browser.
+
 ## 📥 Download and print
 
 - **One file, all pages:** [`html/index.html`](html/index.html): download and open in a browser; the contents links work, and it prints one topic per page on Legal paper (8.5 × 14 in). On Letter, choose "Fit to page".
@@ -56,6 +69,7 @@ README.md                     ← you are here
 pages/                        ← one Markdown page per topic (picture + text)
 images/                       ← PNG of every page
 html/index.html               ← all pages in one printable file
+tools/                        ← interactive tools (plain HTML, CSS and JavaScript)
 3D-Printing-Cheat-Sheet.md    ← everything as one Markdown file
 canvas-source/                ← source of the editable design canvas
 CHANGELOG.md
@@ -64,3 +78,8 @@ CHANGELOG.md
 ## 📝 Updating
 
 The pages are generated from an editable design canvas (source in [`canvas-source/`](canvas-source)). After changing the canvas, re-export the images, pages, HTML and Markdown together so everything stays in sync, and add a line to the [changelog](CHANGELOG.md).
+
+Two things aren't part of the canvas, so keep them when you re-export:
+
+- The yellow tool buttons (`class="tool-link"`) at the top of the pages in `html/index.html`.
+- The print values in `tools/tools.js`. If you change a value on a page, change it there too.

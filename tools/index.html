@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D printing tools</title>
+<meta name="description" content="Settings, calculators and fixes for any FDM printer and slicer. Part of the 3D Printing Cheat Sheet.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F172A'/%3E%3Crect x='9' y='5' width='14' height='9' rx='2' fill='%23F97316'/%3E%3Cpath d='M12 14h8l-3 8h-2z' fill='%23FCD34D'/%3E%3Crect x='6' y='24' width='20' height='3' rx='1.5' fill='%2360A5FA'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("cs3d-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#">3D printing tools</a><nav aria-label="Site"><a href="../html/">Cheat sheet</a><a href="https://github.com/amolsp777/3D-Printing-Cheat-Sheet">GitHub</a><button type="button" id="theme">Dark</button></nav></header>
+<div class="setup" id="setup"><strong>My setup</strong>
+<label>Filament <select id="set-mat"><option>PLA</option><option>PETG</option><option>TPU</option><option>ABS or ASA</option><option>Nylon</option><option>PC</option></select></label>
+<label>Slicer <select id="set-app"><option value="orca">OrcaSlicer or Bambu Studio</option><option value="prusa">PrusaSlicer</option><option value="cura">Cura</option></select></label>
+<label>Extruder <select id="set-ext"><option value="dd">Direct drive</option><option value="bow">Bowden tube</option></select></label>
+<label>Nozzle <select id="set-noz"><option value="0.2">0.2 mm</option><option value="0.4" selected>0.4 mm</option><option value="0.6">0.6 mm</option><option value="0.8">0.8 mm</option></select></label>
+</div>
+<div class="bench">
+<aside><div class="picker"><label class="sr" for="find">Find a tool</label><input id="find" type="search" placeholder="Find a tool"><nav id="nav" aria-label="Tools"></nav><p id="none" class="msg" hidden>No tool matches that.</p></div>
+<div class="small"><label for="jump">Tool</label><select id="jump"></select></div></aside>
+<main>
+<section id="home"></section>
+<header id="head" hidden><img alt="" id="head-img"><div><p><span class="level" id="head-level"></span></p><h1 id="head-name" tabindex="-1"></h1><p id="head-does"></p><p><a id="head-page" href="../html/"></a></p></div></header>
+<section id="check" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-ck" data-label="Checklist">
+<h3>Before you press print</h3>
+<ul class="ticks" id="ck-list"></ul>
+<p class="say" id="ck-say" role="status"></p>
+<p class="row"><button type="button" class="button" id="ck-reset">Start again</button></p>
+<p class="msg">Your ticks stay on this device until you start again.</p>
+</div>
+<div role="tabpanel" id="pan-fl" data-label="First layer">
+<h3>Read your first layer</h3>
+<p>Move the slider until the picture looks like your print.</p>
+<div class="pic" id="fl-pic"></div>
+<label for="fl-z">Nozzle compared with the right height: <output id="fl-out" for="fl-z"></output></label>
+<input id="fl-z" type="range" min="-0.14" max="0.14" step="0.02" value="0.1">
+<p class="say" id="fl-say" role="status"></p>
+<p class="msg">Adjust in steps of 0.02 mm while the first layer prints. Many printers with auto-levelling set this for you.</p>
+</div>
+</div></div>
+</section>
+<section id="pick" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-pk" data-label="Find a filament">
+<h3>What does the part need to do?</h3>
+<div class="row"><span><label for="pk-heat">Hottest it will get</label><select id="pk-heat"><option value="45" selected>Room temperature</option><option value="70">Warm: a sunny window or a car</option><option value="90">Hot: near an engine or a heater</option></select></span><span><label for="pk-type">How it should feel</label><select id="pk-type"><option value="any" selected>Stiff, for looks or light use</option><option value="tough">Tough, for a working part</option><option value="flex">Flexible, like rubber</option></select></span></div>
+<fieldset class="checks"><legend>Tick what applies</legend><label><input type="checkbox" id="pk-sun"> It will live outside</label><label><input type="checkbox" id="pk-box"> My printer has an enclosure</label><label><input type="checkbox" id="pk-hot"> My nozzle can reach 290 °C</label><label><input type="checkbox" id="pk-new"> I'm new to printing</label></fieldset>
+<div id="pk-out" class="ranks" role="status"></div>
+<p class="msg">Heat limits are typical values. The maker's datasheet comes first.</p>
+</div>
+<div role="tabpanel" id="pan-po" data-label="Print it stronger">
+<h3>Print it stronger</h3>
+<div class="pair"><figure><img src="img/strong.svg" alt="" loading="lazy"><figcaption><strong>Turn it first.</strong> Lay the part so its layers run along the force, not across it. This costs nothing.</figcaption></figure><div><ol class="steps"><li><strong>Add walls before infill.</strong> Extra walls add more strength.</li><li><strong>Print 5 to 10 °C hotter</strong> so the layers bond better.</li><li><strong>Use less fan</strong> for PETG and ABS.</li><li><strong>Use thicker lines,</strong> 0.45 to 0.5 mm on a 0.4 mm nozzle.</li><li><strong>Dry the filament</strong> first.</li></ol></div></div>
+<p class="note-box">Printed parts are weakest between layers. Test a part before you trust it with a load.</p>
+</div>
+</div></div>
+</section>
+<section id="filament" class="tool" hidden>
+<div class="sidetabs"><div class="panes"><div role="tabpanel" id="fil-panel" data-shared="1">
+<h3 id="fil-name">PLA</h3>
+<dl class="facts" id="fil-out" data-copy="Filament settings"></dl>
+<p class="note-box" id="fil-tip"></p>
+</div></div>
+<div class="tabs" role="tablist" aria-label="Filament" aria-orientation="vertical"><button type="button" role="tab" id="tab-fil-0" aria-controls="fil-panel" data-tab="PLA">PLA</button><button type="button" role="tab" id="tab-fil-1" aria-controls="fil-panel" data-tab="PETG">PETG</button><button type="button" role="tab" id="tab-fil-2" aria-controls="fil-panel" data-tab="TPU">TPU</button><button type="button" role="tab" id="tab-fil-3" aria-controls="fil-panel" data-tab="ABS or ASA">ABS or ASA</button><button type="button" role="tab" id="tab-fil-4" aria-controls="fil-panel" data-tab="Nylon">Nylon</button><button type="button" role="tab" id="tab-fil-5" aria-controls="fil-panel" data-tab="PC">PC</button></div></div>
+<p class="msg">These are starting points. The label on your spool and your slicer's profile come first.</p>
+</section>
+<section id="fix" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-fx" data-label="By what you see">
+<div id="fx-pick"><h3>What does it look like?</h3>
+<div class="shots" id="fx-list"></div></div>
+<div id="fx-one" hidden></div>
+</div>
+<div role="tabpanel" id="pan-fw" data-label="By when it fails">
+<h3>When does it fail?</h3>
+<dl class="fixes"><dt>On the first layer</dt><dd>It isn't sticking. Check for a dirty plate, the nozzle height and the bed temperature.</dd><dt>At a random point</dt><dd>The filament isn't feeding. Check for a clog, a tangled spool, wet filament or a hot end that gets too warm higher up.</dd><dt>At the same height every time</dt><dd>It's the model or the slicer. Look there for an overhang, a bridge or a thin tip.</dd><dt>Near the top, or on small tips</dt><dd>It needs more cooling, because the layers print too fast and melt. Set a minimum layer time.</dd></dl>
+<p class="note-box">Fix things in this order: clean the plate and check the first layer, dry the filament, check the temperature on the label, and only then change slicer settings.</p>
+</div>
+</div></div>
+</section>
+<section id="supports" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-su" data-label="Settings">
+<h3>Settings</h3>
+<div class="row"><span><label for="su-goal">What matters most</label><select id="su-goal"><option value="easy" selected>Easy removal</option><option value="even">A balance</option><option value="neat">Smooth underside</option></select></span>
+<span><label for="su-shape">Shape above the support</label><select id="su-shape"><option value="tree" selected>Curved or small areas</option><option value="grid">Large flat area</option></select></span></div>
+<dl class="facts" id="su-out" data-copy="Support settings"></dl>
+<p class="note-box" id="su-note"></p>
+<h3 class="sub">See the difference</h3>
+<div class="pic" id="su-pic"></div>
+<label for="su-try">Gap between support and part: <output id="su-try-out" for="su-try"></output></label>
+<input id="su-try" type="range" min="0" max="0.4" step="0.01">
+<p class="say" id="su-say" role="status"></p>
+<p class="row"><button type="button" class="button" id="su-peel">Peel it off</button></p>
+<p class="msg">The gap is drawn larger than real life so you can see it.</p>
+</div>
+<div role="tabpanel" id="pan-sn" data-label="Do I need them?">
+<h3>Do I need them?</h3>
+<p>Move the slider to match how far the wall leans.</p>
+<div class="pic" id="sn-pic"></div>
+<label for="sn-a">Lean from upright: <output id="sn-a-out" for="sn-a">50</output>°</label>
+<input id="sn-a" type="range" min="0" max="85" step="5" value="50">
+<div class="row"><span><label for="sn-fan">Part cooling</label><select id="sn-fan"><option value="normal" selected>Normal</option><option value="good">Strong fan and PLA</option></select></span></div>
+<p class="say" id="sn-say" role="status"></p>
+<p class="msg">Turn the part first. A different position often needs no supports at all.</p>
+</div>
+<div role="tabpanel" id="pan-st" data-label="Tree or grid">
+<h3>Tree or grid</h3>
+<div class="pair"><figure><img src="img/sup-tree.svg" alt="" loading="lazy"><figcaption><strong>Tree</strong> For most prints: curves, figures and arms. It touches only where needed, so it's the easiest to remove.</figcaption></figure><figure><img src="img/sup-grid.svg" alt="" loading="lazy"><figcaption><strong>Grid</strong> For large flat areas. It's steadier, but touches more and leaves more marks.</figcaption></figure><figure><img src="img/sup-rotate.svg" alt="" loading="lazy"><figcaption><strong>Neither</strong> Turn the part first. A different position often needs no supports at all.</figcaption></figure></div>
+</div>
+<div role="tabpanel" id="pan-s2" data-label="Two-filament trick">
+<h3>Two-filament trick</h3>
+<p>PLA and PETG barely stick to each other. With a filament changer, use one as a thin layer under the other, and supports come off cleanly.</p>
+<div class="row"><span><label for="s2-mat">Your part is</label><select id="s2-mat"><option value="PETG">PETG</option><option value="PLA">PLA</option></select></span></div>
+<div class="pic" id="s2-pic"></div>
+<dl class="facts" id="s2-out"></dl>
+<p class="note-box">Use the other filament for the interface only, not for the whole support. Flush well between them, because leftovers make weak layers. Expect a longer print.</p>
+</div>
+<div role="tabpanel" id="pan-sp" data-label="Peel it off">
+<h3>Peel it off</h3>
+<ol class="steps"><li><strong>Let it cool fully.</strong> Warm plastic bends instead of snapping.</li><li><strong>Start at the thinnest part</strong> and work toward the thick side.</li><li><strong>Twist, don't pull.</strong> Grip the support with pliers and turn it gently.</li><li><strong>For trees, cut the trunk</strong> at the base with flush cutters, then peel the branches.</li><li><strong>Clean up</strong> with a deburring tool, then sand with 220 grit and 400 grit.</li></ol>
+<p class="note-box">Wear eye protection. Bits of support can fly off when they snap.</p>
+
+</div>
+<div role="tabpanel" id="pan-sf" data-label="Fix problems">
+<h3>Fix problems</h3>
+<dl class="fixes"><dt>It's stuck to the part</dt><dd>Raise the top gap by 0.05 mm, and check that the nozzle isn't too hot.</dd><dt>The underside droops or looks stringy</dt><dd>Lower the top gap by 0.05 mm, add an interface layer, and use more cooling if the filament allows it.</dd><dt>Marks up the side of the part</dt><dd>Raise the XY gap by 0.1 mm.</dd><dt>Supports fall over while printing</dt><dd>Add a brim to the supports, slow them down, or use thicker tree branches.</dd><dt>Supports in places you can't reach</dt><dd>Use support painting or blockers, and choose supports from the build plate only.</dd></dl>
+</div>
+</div></div>
+</section>
+<section id="brims" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-br" data-label="Settings">
+<h3>Settings</h3>
+<div class="row"><span><label for="br-goal">What matters most</label><select id="br-goal"><option value="easy" selected>Easy removal</option><option value="hold">Strong hold</option></select></span>
+<span><label for="br-part">Your part</label><select id="br-part"><option value="any" selected>Ordinary shape</option><option value="corner">Sharp corners that lift</option><option value="tall">Tall or thin</option></select></span></div>
+<dl class="facts" id="br-out" data-copy="Brim settings"></dl>
+<p class="note-box" id="br-note"></p>
+<h3 class="sub">See the difference</h3>
+<div class="pic" id="br-pic"></div>
+<label for="br-try">Gap between brim and part: <output id="br-try-out" for="br-try"></output></label>
+<input id="br-try" type="range" min="0" max="0.5" step="0.01">
+<p class="say" id="br-say" role="status"></p>
+<p class="row"><button type="button" class="button" id="br-peel">Snap it off</button></p>
+<p class="msg">The gap is drawn larger than real life so you can see it.</p>
+</div>
+<div role="tabpanel" id="pan-bt" data-label="Which type?">
+<h3>Which type?</h3>
+<div class="pair"><figure><div class="pic" id="bt-full"></div><figcaption><strong>Full brim</strong> The most grip. For tall or thin parts, and plastics that warp.</figcaption></figure>
+<figure><div class="pic" id="bt-ears"></div><figcaption><strong>Ears</strong> Only on corners that lift. The best choice for PETG, with the least cleanup.</figcaption></figure>
+<figure><div class="pic" id="bt-skirt"></div><figcaption><strong>Skirt</strong> Doesn't touch the part. It only gets the filament flowing.</figcaption></figure>
+<figure><div class="pic" id="bt-raft"></div><figcaption><strong>Raft</strong> Rarely needed. For an uneven bed or tiny contact points. It leaves a rough bottom.</figcaption></figure></div>
+</div>
+<div role="tabpanel" id="pan-bp" data-label="Peel it off">
+<h3>Peel it off</h3>
+<ol class="steps"><li><strong>Let the bed cool completely.</strong> A warm brim stretches instead of snapping.</li><li><strong>Flex the plate</strong> and lift the part off with the brim still on.</li><li><strong>Bend the brim down, away from the part.</strong> With the right gap, it snaps off in long strips.</li><li><strong>Run a deburring tool along the edge</strong> to shave off any lip. Flush cutters work for ears.</li></ol>
+
+</div>
+<div role="tabpanel" id="pan-bf" data-label="Fix problems">
+<h3>Fix problems</h3>
+<dl class="fixes"><dt>The brim is welded on</dt><dd>Raise the gap by 0.05 mm. For PETG, also raise the nozzle by 0.02 to 0.05 mm for the first layer.</dd><dt>Corners still lift</dt><dd>Lower the gap by 0.05 mm, widen the brim, clean the plate with dish soap, and block drafts.</dd><dt>The brim comes loose while printing</dt><dd>The first layer is too high or the plate isn't clean.</dd><dt>A rough edge is left behind</dt><dd>Use ears instead of a full brim, and finish with a deburring tool.</dd><dt>The gap setting seems to do nothing</dt><dd>Elephant foot compensation also moves the first layer inward. Change one of the two at a time.</dd></dl>
+</div>
+</div></div>
+</section>
+<section id="ironing" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-ir" data-label="Settings">
+<h3>Settings</h3>
+<dl class="facts" id="ir-out" data-copy="Ironing settings"></dl>
+<p class="note-box" id="ir-note"></p>
+<h3 class="sub">See the difference</h3>
+<div class="pic" id="ir-pic"></div>
+<label for="ir-flow">Ironing flow: <output id="ir-flow-out" for="ir-flow"></output>%</label>
+<input id="ir-flow" type="range" min="4" max="24" step="1" value="12">
+<p class="say" id="ir-say" role="status"></p>
+</div>
+<div role="tabpanel" id="pan-iw" data-label="Where to iron">
+<h3>Where to iron</h3>
+<div class="pair"><figure><img src="img/iron-where.svg" alt="" loading="lazy"><figcaption><strong>Flat tops only.</strong> Iron tops you look at or touch. Skip domes and slopes.</figcaption></figure><figure><img src="img/iron-how.svg" alt="" loading="lazy"><figcaption><strong>How it works</strong> The hot nozzle passes over the top layer again with very little flow.</figcaption></figure><figure><img src="img/iron-check.svg" alt="" loading="lazy"><figcaption><strong>Check it with a light</strong> Shine a phone light across the top at a low angle. One even sheen means it worked.</figcaption></figure></div>
+</div>
+<div role="tabpanel" id="pan-it" data-label="Extra time">
+<h3>How long will ironing add?</h3>
+<div class="row"><span><label for="it-w">Width of the flat top, in mm</label><input id="it-w" type="number" step="any" value="80"></span><span><label for="it-l">Length, in mm</label><input id="it-l" type="number" step="any" value="80"></span></div><div class="row"><span><label for="it-s">Speed, in mm/s</label><input id="it-s" type="number" step="any" value="20"></span><span><label for="it-g">Line spacing, in mm</label><input id="it-g" type="number" step="any" value="0.1"></span></div>
+<p class="big" id="it-big" role="status"></p>
+<dl class="facts" id="it-f"></dl>
+<p class="msg">This is the least it can take, because the nozzle also has to turn at the end of each line.</p>
+</div>
+<div role="tabpanel" id="pan-ip" data-label="Fix problems">
+<h3>Fix problems</h3>
+<dl class="fixes"><dt>Lines or grooves</dt><dd>The flow is too low or the lines are too far apart. Add 2 to 3% flow and use 0.1 mm spacing.</dd><dt>Rough, wavy or lumpy edges</dt><dd>The flow is too high. Lower it by 2 to 3%, or add a small inset.</dd><dt>Blobs and scuffs</dt><dd>It's too hot, or the filament is wet, which is common with PETG. Slow down and dry the spool.</dd></dl>
+</div>
+</div></div>
+</section>
+<section id="calibrate" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-ct" data-label="Temperature">
+<h3>Temperature</h3>
+<p>Print the temperature tower, then count up to the block with clean bridges and the least stringing. The bottom block is number 1.</p>
+<div class="row"><span><label for="ct-start">Bottom block, in °C</label><input id="ct-start" type="number" step="any" value="230"></span><span><label for="ct-step">Change for each block, in °C</label><input id="ct-step" type="number" step="any" value="5"></span><span><label for="ct-n">Best block</label><input id="ct-n" type="number" step="any" value="3"></span></div>
+<p class="big" id="ct-big" role="status"></p>
+<dl class="facts" id="ct-f"></dl>
+<p class="msg">Do this test first, because everything else depends on it.</p>
+</div>
+<div role="tabpanel" id="pan-cf" data-label="Flow">
+<h3>Flow</h3>
+<label for="cf-how">How did you test?</label>
+<select id="cf-how"><option value="block">I picked the smoothest block in the slicer's flow test</option><option value="wall">I measured the wall of a one-wall cube</option></select>
+<div class="row"><span><label for="cf-old">Flow ratio now</label><input id="cf-old" type="number" step="any" value="0.98"></span>
+<span id="cf-block"><label for="cf-mod">Number on the best block</label><input id="cf-mod" type="number" step="any" value="5"></span></div>
+<div class="row" id="cf-wall" hidden><span><label for="cf-want">Wall should be, in mm</label><input id="cf-want" type="number" step="any" value="0.42"></span>
+<span><label for="cf-got">Wall measured, in mm</label><input id="cf-got" type="number" step="any" value="0.44"></span></div>
+<p class="big" id="cf-big" role="status"></p>
+<dl class="facts" id="cf-f"></dl>
+</div>
+<div role="tabpanel" id="pan-cp" data-label="Pressure advance">
+<h3>Pressure advance</h3>
+<p>Print the tower test, then measure the height with the sharpest corners.</p>
+<div class="row"><span><label for="cp-start">Test started at</label><input id="cp-start" type="number" step="any" value="0"></span>
+<span><label for="cp-step">Step for each mm</label><input id="cp-step" type="number" step="any" value="0.002"></span>
+<span><label for="cp-h">Best height, in mm</label><input id="cp-h" type="number" step="any" value="18"></span></div>
+<p class="big" id="cp-big" role="status"></p>
+<dl class="facts" id="cp-f"></dl>
+<p class="msg">A step of 0.002 suits direct drive. For a Bowden tube, use 0.02.</p>
+</div>
+<div role="tabpanel" id="pan-cr" data-label="Retraction">
+<h3>Retraction</h3>
+<p>Print the retraction tower, then count the steps up to the first one with no strings.</p>
+<div class="row"><span><label for="cr-start">Test started at, in mm</label><input id="cr-start" type="number" step="any" value="0"></span><span><label for="cr-step">Change for each step, in mm</label><input id="cr-step" type="number" step="any" value="0.1"></span><span><label for="cr-n">Steps up to the clean part</label><input id="cr-n" type="number" step="any" value="6"></span></div>
+<p class="big" id="cr-big" role="status"></p>
+<dl class="facts" id="cr-f"></dl>
+<p class="msg">Use the shortest length that leaves no strings.</p>
+</div>
+<div role="tabpanel" id="pan-cv" data-label="Top speed">
+<h3>Top speed</h3>
+<p>Print the max flow test, then measure the height where the walls start to break up.</p>
+<div class="row"><span><label for="cv-start">Test started at, in mm³/s</label><input id="cv-start" type="number" step="any" value="5"></span>
+<span><label for="cv-step">Step</label><input id="cv-step" type="number" step="any" value="0.5"></span>
+<span><label for="cv-h">Height where it failed, in mm</label><input id="cv-h" type="number" step="any" value="28"></span></div>
+<div class="row"><span><label for="cv-lh">Layer height, in mm</label><input id="cv-lh" type="number" step="any" value="0.2"></span>
+<span><label for="cv-lw">Line width, in mm</label><input id="cv-lw" type="number" step="any" value="0.42"></span></div>
+<label for="cv-safe">Safety margin: <output id="cv-safe-out" for="cv-safe">10</output>%</label>
+<input id="cv-safe" type="range" min="0" max="30" step="5" value="10">
+<p class="big" id="cv-big" role="status"></p>
+<dl class="facts" id="cv-f"></dl>
+</div>
+<div role="tabpanel" id="pan-ck2" data-label="Speed check">
+<h3>Can your hot end keep up?</h3>
+<div class="row"><span><label for="sc-v">Print speed, in mm/s</label><input id="sc-v" type="number" step="any" value="200"></span><span><label for="sc-max">Max flow, in mm³/s</label><input id="sc-max" type="number" step="any" value="15"></span></div><div class="row"><span><label for="sc-lh">Layer height, in mm</label><input id="sc-lh" type="number" step="any" value="0.2"></span><span><label for="sc-lw">Line width, in mm</label><input id="sc-lw" type="number" step="any" value="0.42"></span></div>
+<p class="big" id="sc-big" role="status"></p>
+<dl class="facts" id="sc-f"></dl>
+<p class="msg">Max flow for PLA is usually 12 to 35 mm³/s, depending on the hot end. Find yours under Top speed.</p>
+</div>
+<div role="tabpanel" id="pan-ce" data-label="Extruder steps">
+<h3>Extruder steps</h3>
+<p>Heat the nozzle. Mark the filament 120 mm above the extruder, feed 100 mm slowly, then measure what is left up to the mark.</p>
+<div class="row"><span><label for="ce-old">Steps per mm now</label><input id="ce-old" type="number" step="any" value="93"></span>
+<span><label for="ce-ask">Length you asked for, in mm</label><input id="ce-ask" type="number" step="any" value="100"></span></div>
+<div class="row"><span><label for="ce-mark">Mark was at, in mm</label><input id="ce-mark" type="number" step="any" value="120"></span>
+<span><label for="ce-left">Left to the mark, in mm</label><input id="ce-left" type="number" step="any" value="22"></span></div>
+<div class="row"><span><label for="ce-rot">Klipper rotation_distance now, if you use it</label><input id="ce-rot" type="number" step="any" value=""></span></div>
+<p class="big" id="ce-big" role="status"></p>
+<dl class="facts" id="ce-f"></dl>
+<p class="msg">Many newer printers are set at the factory and don't let you change this. Tune flow on those instead.</p>
+</div>
+<div role="tabpanel" id="pan-cs" data-label="Part size">
+<h3>Part size</h3>
+<p>Print a cube with a hole in it and measure both with calipers once it's cool.</p>
+<div class="row"><span><label for="cs-want">Cube should be, in mm</label><input id="cs-want" type="number" step="any" value="20"></span>
+<span><label for="cs-got">Cube measured, in mm</label><input id="cs-got" type="number" step="any" value="19.86"></span></div>
+<div class="row"><span><label for="cs-hole">Hole should be, in mm</label><input id="cs-hole" type="number" step="any" value="10"></span>
+<span><label for="cs-hgot">Hole measured, in mm</label><input id="cs-hgot" type="number" step="any" value="9.8"></span></div>
+<p class="big" id="cs-big" role="status"></p>
+<dl class="facts" id="cs-f"></dl>
+</div>
+</div></div>
+<form class="saver" id="cal-save"><label for="cal-to">Save this result to</label><select id="cal-to"></select><button class="button">Save</button><p class="msg" id="cal-msg" role="status"></p></form>
+</section>
+<section id="colour" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-ch" data-label="Change heights">
+<h3>Which layer do I change colour at?</h3>
+<p>For signs, coasters and maps, one change at each height needs no prime tower.</p>
+<div class="row"><span><label for="ch-first">First layer, in mm</label><input id="ch-first" type="number" step="any" value="0.2"></span><span><label for="ch-lh">Other layers, in mm</label><input id="ch-lh" type="number" step="any" value="0.2"></span></div>
+<label for="ch-list">Thickness of each colour from the bottom, in mm</label>
+<input id="ch-list" type="text" inputmode="decimal" value="1.6, 0.6, 0.4">
+<p class="big" id="ch-big" role="status"></p>
+<div class="pic" id="ch-pic"></div>
+<dl class="facts" id="ch-f" data-copy="Colour changes"></dl>
+<p class="msg">In the slicer's preview, drag the layer slider to each layer listed and add a colour change, or a pause to swap by hand.</p>
+</div>
+<div role="tabpanel" id="pan-pg" data-label="Waste">
+<h3>Colour changes</h3>
+<p>How much filament a multi-colour print throws away.</p>
+<div class="row"><span><label for="pg-mat">Material</label><select id="pg-mat"></select></span>
+<span><label for="pg-n">Number of colour changes</label><input id="pg-n" type="number" step="any" value="120"></span></div>
+<div class="row"><span><label for="pg-v">Flush volume each time, in mm³</label><input id="pg-v" type="number" step="any" value="280"></span>
+<span><label for="pg-price">Price for 1 kg</label><input id="pg-price" type="number" step="any" value="20"></span></div>
+<label for="pg-m">Flush multiplier: <output id="pg-m-out" for="pg-m">1</output></label>
+<input id="pg-m" type="range" min="0.3" max="1.5" step="0.1" value="1">
+<p class="big" id="pg-big" role="status"></p>
+<dl class="facts" id="pg-f"></dl>
+<p class="msg">Your slicer shows the number of changes after slicing. This leaves out the prime tower.</p>
+</div>
+<div role="tabpanel" id="pan-ps" data-label="Waste less">
+<h3>Waste less filament</h3>
+<div class="pair"><figure><img src="img/c-infill.svg" alt="" loading="lazy"><figcaption><strong>Flush into infill</strong> The biggest saver. The waste becomes the inside of your part. Not for thin parts.</figcaption></figure><figure><img src="img/c-tower.svg" alt="" loading="lazy"><figcaption><strong>Shrink the tower</strong> Make it narrower with a smaller prime volume. Keep a brim so it stays up.</figcaption></figure><figure><img src="img/c-object.svg" alt="" loading="lazy"><figcaption><strong>Purge into an object</strong> Add a coaster or a pot and set it as the flush target.</figcaption></figure><figure><img src="img/c-order.svg" alt="" loading="lazy"><figcaption><strong>Go from light to dark</strong> Dark to light needs the most purge, so plan fewer of those changes.</figcaption></figure></div>
+</div>
+</div></div>
+</section>
+<section id="fit" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-ff" data-label="Pegs and holes">
+<h3>How big should the hole be?</h3>
+<div class="row"><span><label for="ff-type">Fit</label><select id="ff-type"><option value="0.3" selected>Slides freely</option><option value="0.2">Snug</option><option value="0.1">Press fit</option><option value="pip">Printed in place, already together</option></select></span><span><label for="ff-peg">Peg size, in mm</label><input id="ff-peg" type="number" step="any" value="10"></span></div><div class="row"><span><label for="ff-shrink">Your holes print too small by, in mm</label><input id="ff-shrink" type="number" step="any" value="0"></span></div>
+<p class="big" id="ff-big" role="status"></p>
+<dl class="facts" id="ff-f"></dl>
+<div class="pic" id="ff-pic"></div>
+<p class="msg">The gap is drawn larger than real life. To find out how much your holes shrink, use Part size under Calibrate.</p>
+</div>
+<div role="tabpanel" id="pan-fs" data-label="Screws and inserts">
+<h3>Screws, nuts and inserts</h3>
+<div class="row"><span><label for="fs-m">Screw size</label><select id="fs-m"><option value="M3" selected>M3</option><option value="M2">M2</option><option value="M2.5">M2.5</option><option value="M4">M4</option><option value="M5">M5</option><option value="M6">M6</option><option value="M8">M8</option></select></span></div>
+<dl class="facts" id="fs-f" data-copy="Hole sizes"></dl>
+<p class="note-box">Insert sizes differ between makers, so check yours. Holes also print a little small, so test one before you print the whole part.</p>
+</div>
+<div role="tabpanel" id="pan-fd" data-label="Design tips">
+<h3>Design tips</h3>
+<dl class="fixes"><dt>Use a chamfer instead of a ledge</dt><dd>A 45° slope prints without supports.</dd><dt>Make sideways holes a teardrop</dt><dd>The pointed top stays clean, where a round one droops.</dd><dt>Use heat-set inserts for screws you undo often</dt><dd>Brass threads can take a screw again and again.</dd><dt>Avoid thin upright pegs</dt><dd>They snap between layers. Lay them flat or use a metal pin.</dd></dl>
+</div>
+</div></div>
+</section>
+<section id="cost" class="tool" hidden>
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-pc" data-label="Print cost">
+<h3>Print cost</h3>
+<div class="row"><span><label for="pc-g">Filament used, in g</label><input id="pc-g" type="number" step="any" value="85"></span>
+<span><label for="pc-price">Price of a spool</label><input id="pc-price" type="number" step="any" value="20"></span>
+<span><label for="pc-kg">Filament on a new spool, in g</label><input id="pc-kg" type="number" step="any" value="1000"></span></div>
+<div class="row"><span><label for="pc-h">Print time, in hours</label><input id="pc-h" type="number" step="any" value="4.5"></span>
+<span><label for="pc-w">Average power, in watts</label><input id="pc-w" type="number" step="any" value="120"></span>
+<span><label for="pc-kwh">Electricity price per kWh</label><input id="pc-kwh" type="number" step="any" value="0.15"></span></div>
+<div class="row"><span><label for="cur">Currency</label><select id="cur"><option value="USD">$ US dollar</option><option value="EUR">€ Euro</option><option value="GBP">£ Pound</option><option value="INR">₹ Rupee</option><option value="CAD">CA$ Canadian dollar</option><option value="AUD">A$ Australian dollar</option></select></span><span><label for="pc-wear">Printer wear per hour</label><input id="pc-wear" type="number" step="any" value="0.1"></span></div>
+<label for="pc-fail">Extra for failed prints: <output id="pc-fail-out" for="pc-fail">10</output>%</label>
+<input id="pc-fail" type="range" min="0" max="50" step="5" value="10">
+<p class="big" id="pc-big" role="status"></p>
+<dl class="facts" id="pc-f"></dl>
+</div>
+<div role="tabpanel" id="pan-sl" data-label="Selling price">
+<h3>What should I charge?</h3>
+<p>This starts from the total on the Print cost tab.</p>
+<div class="row"><span><label for="sl-min">Your time, in minutes</label><input id="sl-min" type="number" step="any" value="20"></span><span><label for="sl-rate">Your rate per hour</label><input id="sl-rate" type="number" step="any" value="20"></span></div><div class="row"><span><label for="sl-extra">Packing and parts</label><input id="sl-extra" type="number" step="any" value="1"></span><span><label for="sl-fee">Marketplace fee, in %</label><input id="sl-fee" type="number" step="any" value="10"></span></div>
+<label for="sl-up">Profit on top: <output id="sl-up-out" for="sl-up">30</output>%</label>
+<input id="sl-up" type="range" min="0" max="200" step="5" value="30">
+<p class="big" id="sl-big" role="status"></p>
+<dl class="facts" id="sl-f"></dl>
+</div>
+<div role="tabpanel" id="pan-pl" data-label="Filament left">
+<h3>Filament left</h3>
+<p>Weigh the spool on a kitchen scale.</p>
+<div class="row"><span><label for="pl-mat">Material</label><select id="pl-mat"></select></span>
+<span><label for="pl-all">Spool and filament, in g</label><input id="pl-all" type="number" step="any" value="465"></span></div>
+<div class="row"><span><label for="pl-empty">Empty spool, in g</label><input id="pl-empty" type="number" step="any" value="200"></span>
+<span><label for="pl-need">Next print needs, in g</label><input id="pl-need" type="number" step="any" value="180"></span></div>
+<p class="big" id="pl-big" role="status"></p>
+<dl class="facts" id="pl-f"></dl>
+<p class="msg">Empty spools weigh about 130 to 250 g. Weigh one of yours when it runs out, and write it down.</p>
+</div>
+</div></div>
+</section>
+<section id="spools" class="tool" hidden>
+<div class="panes">
+<div id="sp-list"></div>
+<p class="row"><button type="button" class="button" id="sp-add">Add a spool</button><button type="button" class="button plain" id="sp-out">Save a backup</button><button type="button" class="button plain" id="sp-in">Load a backup</button><input type="file" id="sp-file" accept=".json,application/json" hidden aria-label="Backup file"></p>
+<p class="msg" id="sp-msg" role="status"></p>
+<form id="sp-form" hidden>
+<h3 id="sp-title" tabindex="-1">Add a spool</h3>
+<div class="row"><span class="wide"><label for="sp-name">Brand and colour</label><input id="sp-name" type="text" required maxlength="60" placeholder="Such as eSUN PLA+ black"></span><span><label for="sp-type">Filament</label><select id="sp-type"><option value="PLA" selected>PLA</option><option value="PETG">PETG</option><option value="TPU">TPU</option><option value="ABS or ASA">ABS or ASA</option><option value="Nylon">Nylon</option><option value="PC">PC</option></select></span></div><div class="row"><span><label for="sp-nozzle">Nozzle, in °C</label><input id="sp-nozzle" type="number" step="any" min="0"></span><span><label for="sp-flow">Flow ratio</label><input id="sp-flow" type="number" step="any" min="0"></span><span><label for="sp-pa">Pressure advance</label><input id="sp-pa" type="number" step="any" min="0"></span></div><div class="row"><span><label for="sp-retract">Retraction, in mm</label><input id="sp-retract" type="number" step="any" min="0"></span><span><label for="sp-maxflow">Max flow, in mm³/s</label><input id="sp-maxflow" type="number" step="any" min="0"></span><span><label for="sp-left">Filament left, in g</label><input id="sp-left" type="number" step="any" min="0"></span></div>
+<label for="sp-note">Notes</label><input id="sp-note" type="text" maxlength="200">
+<p class="row"><button class="button">Save</button><button type="button" class="button plain" id="sp-cancel">Cancel</button></p>
+</form>
+<p class="note-box">Your spools are kept in this browser only. Save a backup to move them to another device, or before you clear your browser data.</p>
+</div>
+</section>
+<noscript><p class="note-box">These tools need JavaScript. The <a href="../html/">cheat sheet</a> works without it.</p></noscript>
+</main>
+</div>
+<footer>Values are starting points. Check your spool label and your slicer's profile for your printer.</footer>
+<script src="tools.js"></script>
+</body>
+</html>
